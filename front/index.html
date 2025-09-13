@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket Client</title>
+</head>
+<body>
+<h2>Тестовый клиент</h2>
+<input type="text" id="messageInput" placeholder="Введите сообщение...">
+<button onclick="sendMessage()">Отправить</button>
+<pre id="output"></pre>
+
+<script>
+    const socket = new WebSocket('ws://localhost:8080/ws');
+    const output = document.getElementById('output');
+
+    // Обработчик открытия соединения
+    socket.onopen = function(event) {
+        output.textContent += 'Соединение установлено!\n';
+    };
+
+    // Обработчик входящих сообщений от сервера
+    socket.onmessage = function(event) {
+        output.textContent += 'Ответ от сервера: ' + event.data + '\n';
+    };
+
+    // Обработчик закрытия соединения
+    socket.onclose = function(event) {
+        output.textContent += 'Соединение закрыто.\n';
+    };
+
+    // Функция для отправки сообщения на сервер
+    function sendMessage() {
+        const input = document.getElementById('messageInput');
+        const message = input.value;
+        socket.send(message);
+        output.textContent += 'Отправлено: ' + message + '\n';
+        input.value = '';
+    }
+</script>
+</body>
+</html>
